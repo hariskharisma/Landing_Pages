@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Plugin JavaScript Bootstrap | E-Learning</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --blue:#1A56DB;--blue-dk:#0E3A8C;--blue-lt:#EFF6FF;--blue-mid:#BFDBFE;
+  --slate:#64748B;--slate-lt:#F1F5F9;--green:#10B981;--orange:#F59E0B;--red:#EF4444;--purple:#8B5CF6;
+  --code-bg:#1E293B;--nav-h:62px;
+}
+[data-bs-theme=dark]{--blue-lt:#0F172A;--slate-lt:#1E293B;--code-bg:#0F172A;}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--blue-lt);transition:background .3s,color .3s;}
+
+/* NAV */
+.topnav{background:var(--blue);height:var(--nav-h);position:sticky;top:0;z-index:1040;box-shadow:0 2px 16px rgba(26,86,219,.35);}
+.topnav .brand{font-weight:800;font-size:.95rem;color:#fff;letter-spacing:-.3px;}
+.topnav .brand span{background:rgba(255,255,255,.18);padding:2px 8px;border-radius:6px;font-size:.8rem;}
+.dark-btn{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;transition:.2s;}
+.dark-btn:hover{background:rgba(255,255,255,.28);}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - var(--nav-h));}
+.sidebar{width:270px;min-width:270px;background:#fff;border-right:1px solid #E2E8F0;height:calc(100vh - var(--nav-h));position:sticky;top:var(--nav-h);overflow-y:auto;padding:1.1rem 0;}
+[data-bs-theme=dark] .sidebar{background:#1E293B;border-right-color:#334155;}
+.sb-title{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--slate);padding:0 1.1rem .4rem;margin-top:.6rem;}
+.sb-link{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--slate);padding:.38rem 1.1rem;border-left:3px solid transparent;transition:.18s;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sb-link:hover,.sb-link.active{color:var(--blue);background:var(--blue-lt);border-left-color:var(--blue);}
+.sb-link i{font-size:.78rem;flex-shrink:0;}
+.sb-prog{padding:.9rem 1.1rem;border-top:1px solid #E2E8F0;margin-top:.5rem;}
+[data-bs-theme=dark] .sb-prog{border-top-color:#334155;}
+.sb-prog .lbl{font-size:.72rem;font-weight:600;color:var(--slate);margin-bottom:5px;}
+.sb-prog .progress{height:5px;background:#E2E8F0;border-radius:99px;}
+[data-bs-theme=dark] .sb-prog .progress{background:#334155;}
+.sb-prog .progress-bar{background:var(--blue);border-radius:99px;transition:width .4s;}
+
+/* MAIN */
+.main{flex:1;min-width:0;}
+.sec{padding:3rem 2rem;border-bottom:1px solid #E2E8F0;}
+[data-bs-theme=dark] .sec{border-bottom-color:#1E293B;}
+@media(max-width:991px){.sidebar{display:none;}.sec{padding:2rem 1rem;}}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0E3A8C 0%,#1A56DB 55%,#3B82F6 100%);padding:5rem 2rem 4rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='10' cy='10' r='3'/%3E%3Ccircle cx='50' cy='50' r='3'/%3E%3Ccircle cx='10' cy='50' r='3'/%3E%3Ccircle cx='50' cy='10' r='3'/%3E%3C/g%3E%3C/svg%3E");}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);color:#fff;font-size:.78rem;font-weight:700;padding:4px 14px;border-radius:99px;margin-bottom:1rem;border:1px solid rgba(255,255,255,.2);}
+.hero-title{font-size:clamp(1.75rem,3.5vw,2.8rem);font-weight:900;color:#fff;line-height:1.15;letter-spacing:-.5px;}
+.hero-title .hl{color:#93C5FD;}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,.8);margin-top:.6rem;max-width:540px;}
+
+/* HERO mini demo panel */
+.demo-panel{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:1.25rem 1.4rem;backdrop-filter:blur(6px);}
+.demo-panel .lbl{font-size:.78rem;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;margin-bottom:.8rem;}
+.mini-plugin-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:10px;padding:.6rem .9rem;margin-bottom:.5rem;font-size:.84rem;color:#fff;}
+.mini-plugin-row i{font-size:1rem;color:#93C5FD;}
+
+/* SECTION HEADERS */
+.eyebrow{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);margin-bottom:.35rem;}
+.sec-title{font-size:clamp(1.3rem,2.5vw,1.85rem);font-weight:800;letter-spacing:-.3px;margin-bottom:.4rem;}
+.sec-desc{color:var(--slate);font-size:.92rem;max-width:660px;}
+
+/* CARDS */
+.icard{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:1.4rem;height:100%;transition:box-shadow .22s,transform .22s;}
+[data-bs-theme=dark] .icard{background:#1E293B;border-color:#334155;}
+.icard:hover{box-shadow:0 8px 24px rgba(26,86,219,.12);transform:translateY(-2px);}
+.icard .ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:.9rem;}
+
+/* PILLS */
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.74rem;font-weight:600;}
+.pill-blue{background:#DBEAFE;color:#1D4ED8;}
+.pill-green{background:#D1FAE5;color:#059669;}
+.pill-orange{background:#FEF3C7;color:#B45309;}
+.pill-red{background:#FEE2E2;color:#DC2626;}
+.pill-purple{background:#EDE9FE;color:#7C3AED;}
+[data-bs-theme=dark] .pill-blue{background:#1E3A5F;color:#93C5FD;}
+[data-bs-theme=dark] .pill-green{background:#064E3B;color:#6EE7B7;}
+[data-bs-theme=dark] .pill-orange{background:#451A03;color:#FCD34D;}
+[data-bs-theme=dark] .pill-red{background:#450A0A;color:#FCA5A5;}
+[data-bs-theme=dark] .pill-purple{background:#2E1065;color:#C4B5FD;}
+
+/* TIP BOX */
+.tip{background:var(--blue-lt);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;padding:.75rem 1rem;font-size:.84rem;margin:1rem 0;}
+.tip.warn{background:#FFFBEB;border-left-color:var(--orange);}
+.tip.success{background:#ECFDF5;border-left-color:var(--green);}
+.tip.danger{background:#FEF2F2;border-left-color:var(--red);}
+[data-bs-theme=dark] .tip{background:#1E3A5F;}
+[data-bs-theme=dark] .tip.warn{background:#451A03;}
+[data-bs-theme=dark] .tip.success{background:#064E3B;}
+[data-bs-theme=dark] .tip.danger{background:#450A0A;}
+
+/* CODE */
+.code-wrap{background:var(--code-bg);border-radius:12px;overflow:hidden;border:1px solid #334155;}
+.code-hdr{background:#0F172A;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #334155;}
+.code-lang{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#64748B;}
+.copy-btn{background:#1E293B;border:1px solid #334155;color:#94A3B8;font-size:.72rem;padding:3px 10px;border-radius:6px;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:4px;}
+.copy-btn:hover{background:#334155;color:#fff;}
+.copy-btn.ok{background:#059669;color:#fff;border-color:#059669;}
+pre[class*=language-]{margin:0!important;border-radius:0!important;background:var(--code-bg)!important;font-size:.8rem!important;}
+code[class*=language-]{font-family:'JetBrains Mono',monospace!important;}
+
+/* TABLES */
+.etable th{background:var(--blue);color:#fff;font-size:.8rem;font-weight:600;}
+.etable td{font-size:.82rem;vertical-align:top;padding:.6rem .8rem;}
+.etable td code{background:#EFF6FF;color:#1D4ED8;padding:1px 5px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;}
+[data-bs-theme=dark] .etable td code{background:#1E3A5F;color:#93C5FD;}
+.etable tbody tr:hover td{background:#EFF6FF;}
+[data-bs-theme=dark] .etable tbody tr:hover td{background:#1E293B;}
+.table-responsive{border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+
+/* FLOW DIAGRAM (vertical) */
+.flow-v{display:flex;flex-direction:column;align-items:center;gap:0;}
+.flow-box{background:#fff;border:2px solid var(--blue-mid);border-radius:12px;padding:.8rem 1.5rem;text-align:center;font-weight:700;font-size:.88rem;min-width:220px;transition:.2s;}
+[data-bs-theme=dark] .flow-box{background:#1E293B;border-color:#1D4ED8;}
+.flow-box:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(26,86,219,.15);}
+.flow-arr{color:var(--blue);font-size:1.3rem;padding:2px 0;}
+
+/* TREE DIAGRAM */
+.tree-box{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:#0F172A;color:#86EFAC;border-radius:10px;padding:1rem 1.25rem;line-height:1.7;}
+
+/* PART HEADER */
+.part-header{display:flex;align-items:center;gap:1rem;padding:1.4rem 1.6rem;background:linear-gradient(90deg,var(--blue-lt) 0%,transparent 100%);border-left:4px solid var(--blue);margin-bottom:1.4rem;border-radius:0 10px 10px 0;}
+.part-num{width:42px;height:42px;background:var(--blue);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.4rem;flex-shrink:0;}
+.part-header h3{font-size:1.1rem;font-weight:700;margin:0;}
+.part-header p{font-size:.82rem;color:var(--slate);margin:2px 0 0;}
+
+/* DEMO BOX */
+.demo-box{background:#fff;border:1.5px dashed var(--blue-mid);border-radius:14px;padding:1.5rem;}
+[data-bs-theme=dark] .demo-box{background:#1E293B;border-color:#334155;}
+.demo-box .demo-tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--blue);margin-bottom:.8rem;display:flex;align-items:center;gap:5px;}
+
+/* EVENT LOG */
+.event-log{background:#0F172A;border-radius:10px;padding:.8rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#86EFAC;min-height:90px;max-height:180px;overflow-y:auto;}
+.event-log .log-line{padding:2px 0;border-bottom:1px solid #1E293B;}
+.event-log .log-time{color:#64748B;margin-right:8px;}
+
+/* WHEN-TO-USE GRID */
+.use-card{border-radius:12px;padding:1.1rem 1.3rem;height:100%;}
+.use-card ul{margin:0;padding-left:1.1rem;font-size:.85rem;}
+.use-card ul li{margin-bottom:4px;}
+
+/* LATIHAN */
+.lat-card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:1.4rem;margin-bottom:1rem;}
+[data-bs-theme=dark] .lat-card{background:#1E293B;border-color:#334155;}
+.lat-num{font-size:2.2rem;font-weight:900;color:#BFDBFE;line-height:1;}
+.ans-block{display:none;margin-top:.75rem;}
+
+/* QUIZ */
+.quiz-opt{cursor:pointer;padding:.6rem 1rem;border:1.5px solid #E2E8F0;border-radius:8px;margin-bottom:.45rem;font-size:.85rem;transition:.18s;user-select:none;}
+.quiz-opt:hover{border-color:var(--blue);background:var(--blue-lt);}
+.quiz-opt.correct{background:#D1FAE5;border-color:var(--green);color:#065F46;}
+.quiz-opt.wrong{background:#FEE2E2;border-color:var(--red);color:#991B1B;}
+[data-bs-theme=dark] .quiz-opt{border-color:#334155;}
+[data-bs-theme=dark] .quiz-opt:hover{background:#1E3A5F;}
+.quiz-stage{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:1.6rem;}
+[data-bs-theme=dark] .quiz-stage{background:#1E293B;border-color:#334155;}
+.q-num{font-size:.72rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;}
+.q-text{font-size:1rem;font-weight:700;margin:.4rem 0 1rem;}
+.score-ring{width:100px;height:100px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;margin:0 auto;}
+.score-ring .snum{font-size:1.8rem;font-weight:900;line-height:1;}
+.score-ring .slbl{font-size:.65rem;opacity:.8;}
+
+/* CASE STUDY */
+.case-card{background:linear-gradient(135deg,var(--blue-lt),#F0FDF4);border:1px solid var(--blue-mid);border-radius:16px;padding:1.75rem;}
+[data-bs-theme=dark] .case-card{background:linear-gradient(135deg,#1E3A5F,#064E3B);border-color:#334155;}
+
+/* MISC */
+.back-top{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--blue);color:#fff;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 12px rgba(26,86,219,.35);transition:.25s;z-index:900;opacity:0;pointer-events:none;}
+.back-top.show{opacity:1;pointer-events:all;}
+.back-top:hover{background:var(--blue-dk);color:#fff;transform:translateY(-2px);}
+.site-footer{background:var(--blue-dk);color:rgba(255,255,255,.7);text-align:center;padding:2rem;font-size:.82rem;}
+
+/* navbarMateri demo (scrollspy) */
+#scrollspyDemoArea{height:280px;overflow-y:auto;border:1px solid #E2E8F0;border-radius:12px;padding:0 1rem;background:#fff;}
+[data-bs-theme=dark] #scrollspyDemoArea{background:#0F172A;border-color:#334155;}
+#scrollspyDemoArea .spy-sec{padding:2rem 0;border-bottom:1px dashed #E2E8F0;}
+#scrollspyDemoArea .spy-sec:last-child{border-bottom:none;}
+#navbarMateriDemo{background:var(--slate-lt);border-radius:10px;padding:.6rem;}
+[data-bs-theme=dark] #navbarMateriDemo{background:#334155;}
+#navbarMateriDemo .nav-link{font-size:.8rem;border-radius:7px;color:var(--slate);}
+#navbarMateriDemo .nav-link.active{background:var(--blue);color:#fff!important;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="topnav d-flex align-items-center px-3 gap-3">
+  <div class="brand"><span>🧩</span> &nbsp;Plugin JavaScript Bootstrap 5</div>
+  <div class="ms-auto d-flex align-items-center gap-2">
+    <span class="badge bg-white text-primary fw-semibold d-none d-sm-inline">Bootstrap 5.3</span>
+    <button class="dark-btn" id="darkBtn"><i class="bi bi-moon-fill" id="darkIco"></i></button>
+  </div>
+</nav>
+
+<div class="layout">
+<!-- SIDEBAR -->
+<aside class="sidebar d-none d-lg-block">
+  <div class="sb-title">Navigasi</div>
+  <a class="sb-link" href="#hero"><i class="bi bi-house"></i>Beranda</a>
+  <a class="sb-link" href="#pendahuluan"><i class="bi bi-info-circle"></i>Pendahuluan</a>
+  <a class="sb-link" href="#ringkasan-plugin"><i class="bi bi-grid-3x3-gap"></i>Ringkasan Plugin</a>
+  <div class="sb-title">Materi Inti</div>
+  <a class="sb-link" href="#transition"><i class="bi bi-circle-fill" style="color:#3B82F6;"></i>1. Transitions</a>
+  <a class="sb-link" href="#modal"><i class="bi bi-circle-fill" style="color:#10B981;"></i>2. Modal</a>
+  <a class="sb-link" href="#dropdown"><i class="bi bi-circle-fill" style="color:#F59E0B;"></i>3. Dropdown</a>
+  <a class="sb-link" href="#scrollspy"><i class="bi bi-circle-fill" style="color:#8B5CF6;"></i>4. Scrollspy</a>
+  <div class="sb-title">Penerapan</div>
+  <a class="sb-link" href="#ketepatan"><i class="bi bi-check2-square"></i>Ketepatan Implementasi</a>
+  <a class="sb-link" href="#studikasus"><i class="bi bi-briefcase"></i>Studi Kasus</a>
+  <div class="sb-title">Evaluasi</div>
+  <a class="sb-link" href="#latihan"><i class="bi bi-pencil-square"></i>Latihan Mahasiswa</a>
+  <a class="sb-link" href="#kuis"><i class="bi bi-patch-question"></i>Kuis Interaktif</a>
+  <a class="sb-link" href="#kesimpulan"><i class="bi bi-flag"></i>Kesimpulan</a>
+  <div class="sb-prog">
+    <div class="lbl">Progress: <span id="progPct">0%</span></div>
+    <div class="progress"><div class="progress-bar" id="progBar" style="width:0%"></div></div>
+  </div>
+</aside>
+
+<main class="main">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-6">
+      <div class="hero-eyebrow"><i class="bi bi-puzzle"></i>&nbsp;Bootstrap 5 JavaScript</div>
+      <h1 class="hero-title">Mengenal &amp; Mengimplementasikan<br><span class="hl">Plugin JavaScript Bootstrap</span></h1>
+      <p class="hero-sub">Pelajari cara membuat website interaktif dengan Transition, Modal, Dropdown, dan Scrollspy — lengkap dengan ketepatan penggunaannya.</p>
+      <div class="d-flex gap-3 mt-4 flex-wrap">
+        <a href="#pendahuluan" class="btn btn-light fw-semibold px-4"><i class="bi bi-play-fill me-1"></i>Mulai Belajar</a>
+        <a href="#demo-cepat" class="btn btn-outline-light fw-semibold px-4"><i class="bi bi-eye me-1"></i>Lihat Demo</a>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="demo-panel" id="demo-cepat">
+        <div class="lbl">🧩 4 Plugin yang Akan Dipelajari</div>
+        <div class="mini-plugin-row"><i class="bi bi-magic"></i> Transition — Efek animasi elemen</div>
+        <div class="mini-plugin-row"><i class="bi bi-window-stack"></i> Modal — Dialog popup interaktif</div>
+        <div class="mini-plugin-row"><i class="bi bi-list-ul"></i> Dropdown — Menu pilihan dinamis</div>
+        <div class="mini-plugin-row"><i class="bi bi-compass"></i> Scrollspy — Navigasi otomatis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENDAHULUAN -->
+<section class="sec" id="pendahuluan">
+  <div class="eyebrow">📖 Pendahuluan</div>
+  <h2 class="sec-title">Apa itu Plugin JavaScript Bootstrap?</h2>
+  <p class="sec-desc">Bootstrap tidak hanya menyediakan komponen berbasis CSS untuk tampilan, tetapi juga menyediakan <strong>Plugin JavaScript</strong> yang membuat website menjadi interaktif dan responsif terhadap aksi pengguna.</p>
+
+  <div class="row g-4 mt-3">
+    <div class="col-md-6">
+      <div class="icard">
+        <div class="ico" style="background:#EFF6FF;color:#1D4ED8;"><i class="bi bi-braces"></i></div>
+        <h5 class="fw-bold">CSS vs JavaScript pada Bootstrap</h5>
+        <p style="font-size:.86rem;color:var(--slate);">Bootstrap CSS mengatur <strong>tampilan</strong> (warna, layout, spacing). Bootstrap JavaScript mengatur <strong>perilaku</strong> — bagaimana elemen merespons klik, scroll, atau hover pengguna.</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="icard">
+        <div class="ico" style="background:#ECFDF5;color:#059669;"><i class="bi bi-stars"></i></div>
+        <h5 class="fw-bold">Tanpa Perlu Coding JS dari Nol</h5>
+        <p style="font-size:.86rem;color:var(--slate);">Plugin Bootstrap memungkinkan kita membuat fitur kompleks (popup, dropdown, animasi) hanya dengan menambahkan <strong>atribut data-*</strong> tanpa menulis JavaScript manual.</p>
+      </div>
+    </div>
+  </div>
+
+  <h5 class="fw-bold mt-5 mb-3"><i class="bi bi-list-check me-2 text-primary"></i>Plugin Bootstrap Digunakan untuk:</h5>
+  <div class="row g-3">
+    <div class="col-6 col-md-3">
+      <div class="icard text-center py-3"><div class="ico mx-auto" style="background:#EFF6FF;color:#1D4ED8;"><i class="bi bi-window-stack"></i></div><div class="fw-semibold" style="font-size:.85rem;">Dialog Popup</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="icard text-center py-3"><div class="ico mx-auto" style="background:#FEF3C7;color:#D97706;"><i class="bi bi-list-ul"></i></div><div class="fw-semibold" style="font-size:.85rem;">Dropdown Menu</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="icard text-center py-3"><div class="ico mx-auto" style="background:#ECFDF5;color:#059669;"><i class="bi bi-magic"></i></div><div class="fw-semibold" style="font-size:.85rem;">Animasi Transisi</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="icard text-center py-3"><div class="ico mx-auto" style="background:#EDE9FE;color:#7C3AED;"></i><i class="bi bi-compass"></i></div><div class="fw-semibold" style="font-size:.85rem;">Navigasi Otomatis</div></div>
+    </div>
+  </div>
+  <div class="tip mt-4"><strong><i class="bi bi-lightbulb me-1"></i>Catatan:</strong> Selain keempat plugin di atas, Bootstrap juga punya plugin lain seperti Tooltip, Popover, Carousel, Toast, dan Offcanvas — namun fokus materi ini adalah Transition, Modal, Dropdown, dan Scrollspy.</div>
+</section>
+
+<!-- RINGKASAN PLUGIN -->
+<section class="sec" id="ringkasan-plugin">
+  <div class="eyebrow">🧩 Plugin JavaScript Bootstrap</div>
+  <h2 class="sec-title">Tabel Ringkasan 4 Plugin Utama</h2>
+  <p class="sec-desc">Sekilas pandang sebelum mempelajari masing-masing plugin secara mendalam.</p>
+  <div class="table-responsive mt-4">
+    <table class="table table-bordered etable mb-0">
+      <thead><tr><th>Plugin</th><th>Fungsi</th><th>Contoh Penggunaan</th></tr></thead>
+      <tbody>
+        <tr><td><strong><i class="bi bi-magic me-1 text-primary"></i>Transition</strong></td><td>Efek animasi ketika elemen muncul, hilang, atau berubah keadaan</td><td>Fade in/out, collapse, alert dismiss</td></tr>
+        <tr><td><strong><i class="bi bi-window-stack me-1" style="color:#10B981;"></i>Modal</strong></td><td>Dialog popup yang tampil di atas konten utama</td><td>Form login, konfirmasi hapus data</td></tr>
+        <tr><td><strong><i class="bi bi-list-ul me-1" style="color:#F59E0B;"></i>Dropdown</strong></td><td>Menu pilihan yang muncul saat tombol ditekan</td><td>Menu navigasi, filter kategori</td></tr>
+        <tr><td><strong><i class="bi bi-compass me-1" style="color:#8B5CF6;"></i>Scrollspy</strong></td><td>Navigasi otomatis berdasarkan posisi scroll</td><td>Highlight menu aktif di halaman panjang</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== MATERI 1: TRANSITION ===================== -->
+<section class="sec" id="transition">
+  <div class="part-header">
+    <div class="part-num"><i class="bi bi-magic"></i></div>
+    <div><h3>Materi 1 — Transitions</h3><p>Efek animasi untuk perubahan keadaan elemen</p></div>
+  </div>
+
+  <h5 class="fw-bold mb-2">Pengertian</h5>
+  <p style="font-size:.9rem;color:var(--slate);max-width:680px;">Transition digunakan untuk memberikan <strong>efek animasi</strong> ketika sebuah elemen muncul, menghilang, atau berubah keadaan. Transition menjadi dasar bagi banyak plugin lain di Bootstrap (Modal, Dropdown, Collapse, Alert semuanya menggunakan Transition di belakangnya).</p>
+
+  <div class="row g-3 mt-2">
+    <div class="col-6 col-md-3"><div class="icard text-center py-3"><i class="bi bi-arrow-down-circle fs-4 text-primary"></i><div class="fw-semibold mt-2" style="font-size:.83rem;">Fade In</div></div></div>
+    <div class="col-6 col-md-3"><div class="icard text-center py-3"><i class="bi bi-arrow-up-circle fs-4 text-primary"></i><div class="fw-semibold mt-2" style="font-size:.83rem;">Fade Out</div></div></div>
+    <div class="col-6 col-md-3"><div class="icard text-center py-3"><i class="bi bi-arrows-collapse fs-4 text-primary"></i><div class="fw-semibold mt-2" style="font-size:.83rem;">Collapse</div></div></div>
+    <div class="col-6 col-md-3"><div class="icard text-center py-3"><i class="bi bi-x-circle fs-4 text-primary"></i><div class="fw-semibold mt-2" style="font-size:.83rem;">Alert Dismiss</div></div></div>
+  </div>
+
+  <!-- Cara kerja - diagram -->
+  <h5 class="fw-bold mt-5 mb-3"><i class="bi bi-diagram-2 me-2 text-primary"></i>Cara Kerja Transition</h5>
+  <div class="icard">
+    <div class="flow-v">
+      <div class="flow-box"><i class="bi bi-cursor-fill me-2 text-primary"></i>User Action (klik tombol)</div>
+      <div class="flow-arr"><i class="bi bi-arrow-down"></i></div>
+      <div class="flow-box"><i class="bi bi-filetype-js me-2 text-primary"></i>Bootstrap JS Mendeteksi Event</div>
+      <div class="flow-arr"><i class="bi bi-arrow-down"></i></div>
+      <div class="flow-box" style="border-color:#10B981;"><i class="bi bi-magic me-2" style="color:#10B981;"></i>Transition Effect Berjalan</div>
+      <div class="flow-arr"><i class="bi bi-arrow-down"></i></div>
+      <div class="flow-box"><i class="bi bi-check-circle me-2 text-primary"></i>Element Updated (muncul/hilang)</div>
+    </div>
+  </div>
+
+  <!-- Contoh Penerapan -->
+  <h5 class="fw-bold mt-5 mb-3"><i class="bi bi-play-circle me-2 text-primary"></i>Contoh Penerapan (Demo Nyata)</h5>
+  <div class="demo-box">
+    <div class="demo-tag"><i class="bi bi-cpu"></i>DEMO INTERAKTIF</div>
+    <button class="btn btn-primary" id="btnShowAlert"><i class="bi bi-bell-fill me-1"></i>Tampilkan Pesan</button>
+    <div id="alertContainer" class="mt-3"></div>
+  </div>
+
+  <div class="code-wrap mt-3">
+    <div class="code-hdr"><span class="code-lang"><i class="bi bi-file-code me-1"></i>html</span><button class="copy-btn" onclick="copyCode('trans-code',this)"><i class="bi bi-clipboard"></i> Copy</button></div>
+    <pre><code class="language-markup" id="trans-code">&lt;div class="alert alert-success fade show"&gt;
+    Data berhasil disimpan
+&lt;/div&gt;</code></pre>
+  </div>
+  <div class="tip mt-3" style="font-size:.83rem;"><strong>Kelas <code>fade</code></strong> mengaktifkan transisi opacity, sedangkan <strong>kelas <code>show</code></strong> menampilkan elemen dalam keadaan akhirnya. Tanpa <code>show</code>, elemen akan tetap transparan/tersembunyi.</div>
+
+  <h5 class="fw-bold mt-5 mb-3"><i class="bi bi-star me-2 text-primary"></i>Kelebihan Transition</h5>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="icard"><i class="bi bi-gem text-primary fs-5"></i><div class="fw-semibold mt-2" style="font-size:.85rem;">Tampilan Lebih Profesional</div></div></div>
+    <div class="col-md-4"><div class="icard"><i class="bi bi-emoji-smile text-primary fs-5"></i><div class="fw-semibold mt-2" style="font-size:.85rem;">UX Lebih Baik</div></div></div>
+    <div class="col-md-4"><div class="icard"><i class="bi bi-water text-primary fs-5"></i><div class="fw-semibold mt-2" style="font-size:.85rem;">Interaksi Lebih Halus</div></div></div>
+  </div>
+</section>
+
+<!-- ===================== MATERI 2: MODAL ===================== -->
+<section class="sec" id="modal">
+  <div class="part-header">
+    <div class="part-num" style="background:#10B981;"><i class="bi bi-window-stack"></i></div>
+    <div><h3>Materi 2 — Modal</h3><p>Jendela popup interaktif tanpa membuka halaman baru</p></div>
+  </div>
+
+  <h5 class="fw-bold mb-2">Pengertian</h5>
+  <p style="font-size:.9rem;color:var(--slate);max-width:680px;">Modal adalah jendela popup yang muncul <strong>di atas halaman utama</strong> tanpa perlu membuka halaman baru atau reload. Modal sering dipakai untuk form, detail data, atau konfirmasi.</p>
+
+  <h6 class="fw-bold mt-4 mb-2">Kapan Modal Digunakan?</h6>
+  <div class="row g-3">
+    <div class="col-6 col-md-3"><div class="icard text-center py-3"><i class="bi bi-box-arrow-in-right fs-4" style="color:#10B981;"></i><div class="fw-semibold mt-2" style="font-size:.83rem;">Form Login</div></div></div>
+    <div class="col-6 col-md-3"><div class="icard text-center py-3"><i class="bi bi-person-plus fs-4" style="color:#10B981;"></i><div class="fw-semibold mt-2" style="font-size:.83rem;">Form Registrasi</div></div></div>
+    <div class="col-6 col-md-3"><div class="icard text-center py-3"><i class="bi bi-box-seam fs-4" style="color:#10B981;"></i><div class="fw-semibold mt-2" style="font-size:.83rem;">Detail Produk</div></div></div>
+    <div class="col-6 col-md-3"><div class="icard text-center py-3"><i class="bi bi-trash3 fs-4" style="color:#10B981;"></i><div class="fw-semibold mt-2" style="font-size:.83rem;">Konfirmasi Hapus</div></div></div>
+  </div>
+
+  <!-- Struktur modal -->
+  <h6 class="fw-bold mt-5 mb-2"><i class="bi bi-diagram-3 me-2 text-primary"></i>Struktur Modal</h6>
+  <div class="row g-4 align-items-center">
+    <div class="col-md-5">
+      <div class="tree-box">Modal<br>├── Header<br>├── Body<br>└── Footer</div>
+    </div>
+    <div class="col-md-7">
+      <div class="icard">
+        <div class="d-flex flex-column gap-2">
+          <div style="background:#D1FAE5;border-radius:8px;padding:.5rem .85rem;font-size:.83rem;"><strong>Header</strong> — judul modal &amp; tombol close (×)</div>
+          <div style="background:#DBEAFE;border-radius:8px;padding:.5rem .85rem;font-size:.83rem;"><strong>Body</strong> — konten utama (form, teks, gambar)</div>
+          <div style="background:#FEF3C7;border-radius:8px;padding:.5rem .85rem;font-size:.83rem;"><strong>Footer</strong> — tombol aksi (Simpan, Batal, Tutup)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo modal -->
+  <h6 class="fw-bold mt-5 mb-3"><i class="bi bi-play-circle me-2 text-primary"></i>Contoh Penerapan Modal</h6>
+  <div class="demo-box">
+    <div class="demo-tag"><i class="bi bi-cpu"></i>DEMO INTERAKTIF</div>
+    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#demoModal"><i class="bi bi-box-arrow-up-right me-1"></i>Buka Modal</button>
+  </div>
+
+  <div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-person-circle me-2"></i>Edit Profil Mahasiswa</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:.88rem;">Ini adalah contoh isi modal. Modal bisa memuat form, deskripsi, atau konten apa pun.</p>
+          <input type="text" class="form-control form-control-sm mb-2" placeholder="Nama Mahasiswa"/>
+          <input type="text" class="form-control form-control-sm" placeholder="NIM"/>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Tutup</button>
+          <button type="button" class="btn btn-success btn-sm" data-bs-dismiss="modal">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option modal -->
+  <h6 class="fw-bold mt-5 mb-3"><i class="bi bi-sliders me-2 text-primary"></i>Option Modal</h6>
+  <div class="table-responsive">
+    <table class="table table-bordered etable mb-0">
+      <thead><tr><th>Option</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><code>backdrop</code></td><td>Mengatur area belakang modal. Nilai <code>true</code> (default, klik luar = tutup), <code>false</code> (tidak ada backdrop), atau <code>'static'</code> (klik luar tidak menutup modal).</td></tr>
+        <tr><td><code>keyboard</code></td><td>Jika <code>true</code> (default), modal bisa ditutup dengan menekan tombol <strong>ESC</strong>. Set <code>false</code> untuk menonaktifkan.</td></tr>
+        <tr><td><code>focus</code></td><td>Jika <code>true</code> (default), modal otomatis mendapat fokus keyboard saat ditampilkan — penting untuk aksesibilitas.</td></tr>
+        <tr><td><code>show</code></td><td>Jika <code>true</code>, modal langsung ditampilkan begitu instance dibuat (tanpa perlu memanggil <code>.show()</code> manual).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="code-wrap mt-3">
+    <div class="code-hdr"><span class="code-lang">javascript</span><button class="copy-btn" onclick="copyCode('modal-opt-code',this)"><i class="bi bi-clipboard"></i> Copy</button></div>
+    <pre><code class="language-javascript" id="modal-opt-code">var myModal = new bootstrap.Modal(
+  document.getElementById('myModal'),
+  {
+    backdrop: 'static',  // Klik di luar modal tidak akan menutupnya
+    keyboard: false      // Tombol ESC tidak akan menutup modal
+  }
+);</code></pre>
+  </div>
+  <div class="tip warn mt-3" style="font-size:.83rem;"><strong><i class="bi bi-exclamation-triangle me-1"></i>Kapan pakai backdrop: 'static'?</strong> Gunakan untuk form penting (misal: pengisian data wajib) agar pengguna tidak menutup modal secara tidak sengaja sebelum menyelesaikan input.</div>
+
+  <!-- Method Modal -->
+  <h6 class="fw-bold mt-5 mb-3"><i class="bi bi-gear me-2 text-primary"></i>Method Modal</h6>
+  <p style="font-size:.85rem;color:var(--slate);">Method digunakan untuk mengontrol modal melalui JavaScript secara programatik.</p>
+  <div class="table-responsive">
+    <table class="table table-bordered etable mb-0">
+      <thead><tr><th>Method</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><code>show()</code></td><td>Membuka/menampilkan modal secara manual lewat JavaScript</td></tr>
+        <tr><td><code>hide()</code></td><td>Menutup modal yang sedang terbuka</td></tr>
+        <tr><td><code>toggle()</code></td><td>Membuka modal jika tertutup, atau menutup jika sedang terbuka</td></tr>
+        <tr><td><code>dispose()</code></td><td>Menghapus instance modal beserta semua event listener-nya dari memori</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Demo Method -->
+  <h6 class="fw-bold mt-4 mb-3"><i class="bi bi-play-circle me-2 text-primary"></i>Demo Interaktif Method</h6>
+  <div class="demo-box">
+    <div class="demo-tag"><i class="bi bi-cpu"></i>DEMO INTERAKTIF — Method Modal</div>
+    <div class="d-flex gap-2 flex-wrap">
+      <button class="btn btn-primary btn-sm" onclick="methodModal.show();logEvent('method-log','Method show() dipanggil')"><i class="bi bi-box-arrow-in-up me-1"></i>Show Modal</button>
+      <button class="btn btn-secondary btn-sm" onclick="methodModal.hide();logEvent('method-log','Method hide() dipanggil')"><i class="bi bi-box-arrow-down me-1"></i>Hide Modal</button>
+      <button class="btn btn-outline-primary btn-sm" onclick="methodModal.toggle();logEvent('method-log','Method toggle() dipanggil')"><i class="bi bi-arrow-repeat me-1"></i>Toggle Modal</button>
+    </div>
+    <div class="event-log mt-3" id="method-log">// Log pemanggilan method akan tampil di sini...</div>
+  </div>
+
+  <div class="modal fade" id="methodModalEl" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Modal Dikontrol via Method</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body"><p style="font-size:.88rem;">Modal ini dibuka/ditutup menggunakan method JavaScript <code>show()</code>, <code>hide()</code>, dan <code>toggle()</code> — bukan atribut <code>data-bs-toggle</code>.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Modal -->
+  <h6 class="fw-bold mt-5 mb-3"><i class="bi bi-broadcast me-2 text-primary"></i>Event Modal</h6>
+  <p style="font-size:.85rem;color:var(--slate);">Event dijalankan secara otomatis saat suatu aksi terjadi pada modal, sehingga kita bisa menjalankan kode tambahan pada momen tertentu.</p>
+  <div class="table-responsive">
+    <table class="table table-bordered etable mb-0">
+      <thead><tr><th>Event</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><code>show.bs.modal</code></td><td>Dipicu segera <strong>sebelum</strong> modal mulai ditampilkan</td></tr>
+        <tr><td><code>shown.bs.modal</code></td><td>Dipicu <strong>setelah</strong> modal sepenuhnya tampil (animasi selesai)</td></tr>
+        <tr><td><code>hide.bs.modal</code></td><td>Dipicu segera <strong>sebelum</strong> modal mulai ditutup</td></tr>
+        <tr><td><code>hidden.bs.modal</code></td><td>Dipicu <strong>setelah</strong> modal sepenuhnya tertutup (animasi selesai)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h6 class="fw-bold mt-4 mb-3"><i class="bi bi-play-circle me-2 text-primary"></i>Demo Event Modal (Live Log)</h6>
+  <div class="demo-box">
+    <div class="demo-tag"><i class="bi bi-cpu"></i>DEMO INTERAKTIF — Event Listener</div>
+    <button type="button" class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#eventModalEl"><i class="bi bi-box-arrow-up-right me-1"></i>Buka Modal &amp; Lihat Log Event</button>
+    <div class="event-log mt-3" id="event-modal-log">// Buka dan tutup modal untuk melihat urutan event...</div>
+  </div>
+
+  <div class="modal fade" id="eventModalEl" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Modal dengan Event Listener</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body"><p style="font-size:.88rem;">Coba tutup modal ini (klik di luar, ESC, atau tombol ×) lalu perhatikan log event di halaman utama.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-wrap mt-3">
+    <div class="code-hdr"><span class="code-lang">javascript</span><button class="copy-btn" onclick="copyCode('event-code',this)"><i class="bi bi-clipboard"></i> Copy</button></div>
+    <pre><code class="language-javascript" id="event-code">const myModalEl = document.getElementById('eventModalEl');
+
+myModalEl.addEventListener('show.bs.modal', () => {
+  console.log('Modal Sedang Dibuka');
+});
+myModalEl.addEventListener('shown.bs.modal', () => {
+  console.log('Modal Berhasil Dibuka');
+});
+myModalEl.addEventListener('hide.bs.modal', () => {
+  console.log('Modal Sedang Ditutup');
+});
+myModalEl.addEventListener('hidden.bs.modal', () => {
+  console.log('Modal Berhasil Ditutup');
+});</code></pre>
+  </div>
+</section>
+
+<!-- ===================== MATERI 3: DROPDOWN ===================== -->
+<section class="sec" id="dropdown">
+  <div class="part-header">
+    <div class="part-num" style="background:#F59E0B;"><i class="bi bi-list-ul"></i></div>
+    <div><h3>Materi 3 — Dropdown</h3><p>Menu pilihan yang muncul ketika tombol ditekan</p></div>
+  </div>
+
+  <h5 class="fw-bold mb-2">Pengertian</h5>
+  <p style="font-size:.9rem;color:var(--slate);max-width:680px;">Dropdown adalah menu yang muncul ketika pengguna menekan tombol tertentu, menampilkan sejumlah pilihan tanpa memakan banyak ruang di layar.</p>
+
+  <h6 class="fw-bold mt-4 mb-2">Kegunaan Dropdown</h6>
+  <div class="row g-3">
+    <div class="col-6 col-md-3"><div class="icard text-center py-3"><i class="bi bi-signpost-split fs-4" style="color:#F59E0B;"></i><div class="fw-semibold mt-2" style="font-size:.83rem;">Menu Navigasi</div></div></div>
+    <div class="col-6 col-md-3"><div class="icard text-center py-3"><i class="bi bi-person-badge fs-4" style="color:#F59E0B;"></i><div class="fw-semibold mt-2" style="font-size:.83rem;">Profil User</div></div></div>
+    <div class="col-6 col-md-3"><div class="icard text-center py-3"><i class="bi bi-funnel fs-4" style="color:#F59E0B;"></i><div class="fw-semibold mt-2" style="font-size:.83rem;">Filter Data</div></div></div>
+    <div class="col-6 col-md-3"><div class="icard text-center py-3"><i class="bi bi-tags fs-4" style="color:#F59E0B;"></i><div class="fw-semibold mt-2" style="font-size:.83rem;">Pilihan Kategori</div></div></div>
+  </div>
+
+  <!-- Demo Dropdown -->
+  <h6 class="fw-bold mt-5 mb-3"><i class="bi bi-play-circle me-2 text-primary"></i>Contoh Penerapan Dropdown</h6>
+  <div class="demo-box">
+    <div class="demo-tag"><i class="bi bi-cpu"></i>DEMO INTERAKTIF</div>
+    <div class="dropdown">
+      <button class="btn btn-warning dropdown-toggle text-white" type="button" data-bs-toggle="dropdown">
+        <i class="bi bi-mortarboard me-1"></i>Pilih Mata Kuliah
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#" onclick="selectMatkul(event,'Algoritma')">Algoritma</a></li>
+        <li><a class="dropdown-item" href="#" onclick="selectMatkul(event,'Pemrograman Web')">Pemrograman Web</a></li>
+        <li><a class="dropdown-item" href="#" onclick="selectMatkul(event,'Basis Data')">Basis Data</a></li>
+        <li><a class="dropdown-item" href="#" onclick="selectMatkul(event,'Artificial Intelligence')">AI</a></li>
+      </ul>
+    </div>
+    <div class="mt-2" id="matkulSelected" style="font-size:.85rem;color:var(--slate);">Belum ada mata kuliah dipilih.</div>
+  </div>
+
+  <!-- Struktur Dropdown -->
+  <h6 class="fw-bold mt-5 mb-2"><i class="bi bi-diagram-3 me-2 text-primary"></i>Struktur Dropdown</h6>
+  <div class="row g-4 align-items-center">
+    <div class="col-md-5">
+      <div class="tree-box">Dropdown<br>├── Button<br>└── Menu<br>&nbsp;&nbsp;&nbsp;&nbsp;├── Item 1<br>&nbsp;&nbsp;&nbsp;&nbsp;├── Item 2<br>&nbsp;&nbsp;&nbsp;&nbsp;└── Item 3</div>
+    </div>
+    <div class="col-md-7">
+      <div class="icard">
+        <div class="d-flex flex-column gap-2">
+          <div style="background:#FEF3C7;border-radius:8px;padding:.5rem .85rem;font-size:.83rem;"><strong>Button</strong> — elemen pemicu dengan <code>data-bs-toggle="dropdown"</code></div>
+          <div style="background:#FFFBEB;border-radius:8px;padding:.5rem .85rem;font-size:.83rem;"><strong>Menu (<code>.dropdown-menu</code>)</strong> — kontainer untuk daftar pilihan</div>
+          <div style="background:#FEF9C3;border-radius:8px;padding:.5rem .85rem;font-size:.83rem;"><strong>Item (<code>.dropdown-item</code>)</strong> — setiap baris pilihan di dalam menu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cara Kerja Dropdown -->
+  <h6 class="fw-bold mt-5 mb-3"><i class="bi bi-arrow-repeat me-2 text-primary"></i>Cara Kerja Dropdown (Langkah demi Langkah)</h6>
+  <div class="row g-3">
+    <div class="col-md-3">
+      <div class="icard text-center">
+        <div class="ico mx-auto" style="background:#FEF3C7;color:#D97706;">1</div>
+        <p style="font-size:.82rem;margin:0;">Pengguna klik tombol dengan atribut <code>data-bs-toggle="dropdown"</code></p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="icard text-center">
+        <div class="ico mx-auto" style="background:#FEF3C7;color:#D97706;">2</div>
+        <p style="font-size:.82rem;margin:0;">Bootstrap JS mendeteksi klik dan menghitung posisi menu</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="icard text-center">
+        <div class="ico mx-auto" style="background:#FEF3C7;color:#D97706;">3</div>
+        <p style="font-size:.82rem;margin:0;">Kelas <code>.show</code> ditambahkan ke <code>.dropdown-menu</code> → menu tampil</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="icard text-center">
+        <div class="ico mx-auto" style="background:#FEF3C7;color:#D97706;">4</div>
+        <p style="font-size:.82rem;margin:0;">Klik di luar menu / pilih item → menu otomatis tertutup</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-wrap mt-4">
+    <div class="code-hdr"><span class="code-lang">html</span><button class="copy-btn" onclick="copyCode('dropdown-code',this)"><i class="bi bi-clipboard"></i> Copy</button></div>
+    <pre><code class="language-markup" id="dropdown-code">&lt;div class="dropdown"&gt;
+  &lt;button class="btn btn-warning dropdown-toggle" type="button" data-bs-toggle="dropdown"&gt;
+    Pilih Mata Kuliah
+  &lt;/button&gt;
+  &lt;ul class="dropdown-menu"&gt;
+    &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;Algoritma&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;Pemrograman Web&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;Basis Data&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;AI&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</section>
+
+<!-- ===================== MATERI 4: SCROLLSPY ===================== -->
+<section class="sec" id="scrollspy">
+  <div class="part-header">
+    <div class="part-num" style="background:#8B5CF6;"><i class="bi bi-compass"></i></div>
+    <div><h3>Materi 4 — Scrollspy</h3><p>Navigasi otomatis berdasarkan posisi scroll</p></div>
+  </div>
+
+  <h5 class="fw-bold mb-2">Pengertian</h5>
+  <p style="font-size:.9rem;color:var(--slate);max-width:680px;">Scrollspy digunakan untuk memperbarui menu navigasi secara otomatis sesuai posisi scroll pengguna pada halaman.</p>
+
+  <h6 class="fw-bold mt-4 mb-2">Fungsi Scrollspy</h6>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="icard"><i class="bi bi-bookmark-check fs-5" style="color:#8B5CF6;"></i><div class="fw-semibold mt-2" style="font-size:.85rem;">Menandai Menu Aktif</div></div></div>
+    <div class="col-md-4"><div class="icard"><i class="bi bi-signpost fs-5" style="color:#8B5CF6;"></i><div class="fw-semibold mt-2" style="font-size:.85rem;">Mempermudah Navigasi Halaman Panjang</div></div></div>
+    <div class="col-md-4"><div class="icard"><i class="bi bi-emoji-smile fs-5" style="color:#8B5CF6;"></i><div class="fw-semibold mt-2" style="font-size:.85rem;">Meningkatkan Pengalaman Pengguna</div></div></div>
+  </div>
+
+  <!-- Demo scrollspy nyata -->
+  <h6 class="fw-bold mt-5 mb-3"><i class="bi bi-play-circle me-2 text-primary"></i>Contoh Penerapan (Coba Scroll di Bawah Ini)</h6>
+  <div class="demo-box">
+    <div class="demo-tag"><i class="bi bi-cpu"></i>DEMO INTERAKTIF — Scrollspy Aktif</div>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <nav id="navbarMateriDemo" class="flex-column nav">
+          <a class="nav-link" href="#spy-pendahuluan">Pendahuluan</a>
+          <a class="nav-link" href="#spy-transitions">Transitions</a>
+          <a class="nav-link" href="#spy-modal">Modal</a>
+          <a class="nav-link" href="#spy-dropdown">Dropdown</a>
+          <a class="nav-link" href="#spy-scrollspy">Scrollspy</a>
+        </nav>
+        <div class="mt-2" id="spy-status" style="font-size:.78rem;color:var(--slate);">Section aktif: <strong>Pendahuluan</strong></div>
+      </div>
+      <div class="col-md-8">
+        <div id="scrollspyDemoArea" data-bs-spy="scroll" data-bs-target="#navbarMateriDemo" data-bs-smooth-scroll="true" tabindex="0">
+          <div id="spy-pendahuluan" class="spy-sec"><h6 class="fw-bold">📖 Pendahuluan</h6><p style="font-size:.83rem;color:var(--slate);">Bagian pengantar yang menjelaskan dasar materi plugin JavaScript Bootstrap secara umum.</p></div>
+          <div id="spy-transitions" class="spy-sec"><h6 class="fw-bold">✨ Transitions</h6><p style="font-size:.83rem;color:var(--slate);">Bagian yang membahas efek animasi pada elemen — fade, collapse, dan sejenisnya.</p></div>
+          <div id="spy-modal" class="spy-sec"><h6 class="fw-bold">🪟 Modal</h6><p style="font-size:.83rem;color:var(--slate);">Bagian yang membahas dialog popup, mulai dari struktur hingga event-nya.</p></div>
+          <div id="spy-dropdown" class="spy-sec"><h6 class="fw-bold">📋 Dropdown</h6><p style="font-size:.83rem;color:var(--slate);">Bagian yang membahas menu pilihan dan strukturnya.</p></div>
+          <div id="spy-scrollspy" class="spy-sec"><h6 class="fw-bold">🧭 Scrollspy</h6><p style="font-size:.83rem;color:var(--slate);">Bagian ini sendiri! Scroll naik turun dan perhatikan menu di sebelah kiri berubah otomatis.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option Scrollspy -->
+  <h6 class="fw-bold mt-5 mb-3"><i class="bi bi-sliders me-2 text-primary"></i>Option Scrollspy</h6>
+  <div class="table-responsive">
+    <table class="table table-bordered etable mb-0">
+      <thead><tr><th>Option</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><code>target</code></td><td>Menentukan elemen navbar/menu mana yang akan diperbarui status aktifnya</td></tr>
+        <tr><td><code>rootMargin</code></td><td>Mengatur area atau jarak deteksi scroll terhadap viewport (mirip offset)</td></tr>
+        <tr><td><code>smoothScroll</code></td><td>Jika <code>true</code>, perpindahan antar section akan discroll secara halus (smooth)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="code-wrap mt-3">
+    <div class="code-hdr"><span class="code-lang">javascript</span><button class="copy-btn" onclick="copyCode('spy-opt-code',this)"><i class="bi bi-clipboard"></i> Copy</button></div>
+    <pre><code class="language-javascript" id="spy-opt-code">new bootstrap.ScrollSpy(document.body, {
+  target: '#navbarMateri'   // Menu navbar yang akan diupdate
+});</code></pre>
+  </div>
+  <div class="tip mt-3" style="font-size:.83rem;">Pada implementasi nyata, <code>target</code> biasanya mengarah ke ID navbar utama, sedangkan <code>document.body</code> bisa diganti elemen container yang memiliki <code>overflow-y:scroll</code> seperti contoh demo di atas.</div>
+
+  <!-- Method Scrollspy -->
+  <h6 class="fw-bold mt-5 mb-3"><i class="bi bi-gear me-2 text-primary"></i>Method Scrollspy</h6>
+  <div class="table-responsive">
+    <table class="table table-bordered etable mb-0">
+      <thead><tr><th>Method</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><code>refresh()</code></td><td>Memperbarui posisi elemen yang dipantau. Wajib dipanggil jika konten halaman berubah secara dinamis (misal menambah/menghapus section setelah load).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="code-wrap mt-3">
+    <div class="code-hdr"><span class="code-lang">javascript</span><button class="copy-btn" onclick="copyCode('spy-method-code',this)"><i class="bi bi-clipboard"></i> Copy</button></div>
+    <pre><code class="language-javascript" id="spy-method-code">const scrollSpy = bootstrap.ScrollSpy.getInstance(document.body);
+scrollSpy.refresh();
+// Dipanggil setelah menambahkan/menghapus section secara dinamis</code></pre>
+  </div>
+
+  <!-- Event Scrollspy -->
+  <h6 class="fw-bold mt-5 mb-3"><i class="bi bi-broadcast me-2 text-primary"></i>Event Scrollspy</h6>
+  <div class="table-responsive">
+    <table class="table table-bordered etable mb-0">
+      <thead><tr><th>Event</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><code>activate.bs.scrollspy</code></td><td>Dipicu setiap kali menu yang aktif berubah karena posisi scroll berpindah ke section lain</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h6 class="fw-bold mt-4 mb-2"><i class="bi bi-play-circle me-2 text-primary"></i>Demo Event (Live Notifikasi)</h6>
+  <div class="demo-box">
+    <div class="demo-tag"><i class="bi bi-cpu"></i>DEMO — Scroll area di atas, perhatikan notifikasi berikut</div>
+    <div class="event-log" id="spy-event-log">// Scroll pada demo area di atas untuk memicu event activate.bs.scrollspy...</div>
+  </div>
+</section>
+
+<!-- KETEPATAN IMPLEMENTASI -->
+<section class="sec" id="ketepatan">
+  <div class="eyebrow">✅ Ketepatan Implementasi</div>
+  <h2 class="sec-title">Kapan Menggunakan Plugin yang Tepat?</h2>
+  <p class="sec-desc">Memilih plugin yang tepat untuk kebutuhan yang tepat adalah kunci UI/UX yang baik. Plugin yang berlebihan justru bisa merusak pengalaman pengguna.</p>
+
+  <div class="row g-4 mt-2">
+    <div class="col-md-6 col-lg-3">
+      <div class="use-card icard" style="border-left:4px solid #10B981;">
+        <h6 class="fw-bold"><i class="bi bi-window-stack me-2" style="color:#10B981;"></i>Gunakan Modal jika:</h6>
+        <ul style="color:var(--slate);">
+          <li>✅ Menampilkan form</li>
+          <li>✅ Menampilkan detail data</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="use-card icard" style="border-left:4px solid #F59E0B;">
+        <h6 class="fw-bold"><i class="bi bi-list-ul me-2" style="color:#F59E0B;"></i>Gunakan Dropdown jika:</h6>
+        <ul style="color:var(--slate);">
+          <li>✅ Banyak pilihan menu</li>
+          <li>✅ Menghemat ruang tampilan</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="use-card icard" style="border-left:4px solid #8B5CF6;">
+        <h6 class="fw-bold"><i class="bi bi-compass me-2" style="color:#8B5CF6;"></i>Gunakan Scrollspy jika:</h6>
+        <ul style="color:var(--slate);">
+          <li>✅ Halaman sangat panjang</li>
+          <li>✅ Banyak section materi</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="use-card icard" style="border-left:4px solid #3B82F6;">
+        <h6 class="fw-bold"><i class="bi bi-magic me-2" style="color:#3B82F6;"></i>Gunakan Transition jika:</h6>
+        <ul style="color:var(--slate);">
+          <li>✅ Butuh animasi sederhana</li>
+          <li>✅ Memberikan feedback visual</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h5 class="fw-bold mt-5 mb-3"><i class="bi bi-exclamation-triangle me-2 text-danger"></i>Kesalahan Umum dalam Implementasi</h5>
+  <div class="table-responsive">
+    <table class="table table-bordered etable mb-0">
+      <thead><tr><th>Kesalahan</th><th>Dampak</th></tr></thead>
+      <tbody>
+        <tr><td>Modal terlalu banyak digunakan dalam satu halaman</td><td>Membingungkan user, alur informasi jadi tidak jelas</td></tr>
+        <tr><td>Dropdown berlebihan / bersarang (nested)</td><td>Navigasi menjadi sulit dan tidak intuitif</td></tr>
+        <tr><td>Scrollspy dipasang tanpa section yang jelas</td><td>Menu aktif tidak akurat dan membingungkan pengguna</td></tr>
+        <tr><td>Transition/animasi berlebihan di banyak elemen</td><td>Website terasa lambat dan boros resource</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- STUDI KASUS -->
+<section class="sec" id="studikasus">
+  <div class="eyebrow">💼 Studi Kasus</div>
+  <h2 class="sec-title">Analisis Penerapan Plugin</h2>
+  <p class="sec-desc">Terapkan pemahamanmu pada studi kasus nyata berikut ini.</p>
+
+  <div class="case-card mt-3">
+    <h5 class="fw-bold mb-2"><i class="bi bi-lightbulb-fill me-2 text-warning"></i>Kasus:</h5>
+    <p style="font-size:.92rem;font-style:italic;">"Buat halaman profil mahasiswa yang menggunakan <strong>Modal</strong> untuk edit data, <strong>Dropdown</strong> untuk memilih jurusan, dan <strong>Scrollspy</strong> untuk navigasi tiap bagian profil."</p>
+
+    <h6 class="fw-bold mt-4 mb-2">Pertanyaan Analisis:</h6>
+    <ol style="font-size:.88rem;color:var(--slate);padding-left:1.3rem;">
+      <li class="mb-1">Plugin apa yang digunakan pada studi kasus ini?</li>
+      <li class="mb-1">Mengapa masing-masing plugin tersebut tepat untuk kebutuhannya?</li>
+      <li class="mb-1">Bagaimana implementasinya secara teknis?</li>
+    </ol>
+
+    <button class="btn btn-outline-primary btn-sm mt-2" onclick="toggleAns('caseAns',this)"><i class="bi bi-eye me-1"></i>Tampilkan Analisis</button>
+    <div class="ans-block" id="caseAns">
+      <div class="row g-3 mt-2">
+        <div class="col-md-4">
+          <div class="icard h-100">
+            <span class="pill-green mb-2">Modal</span>
+            <p style="font-size:.83rem;margin:0;"><strong>Tepat untuk edit data</strong> karena form edit butuh fokus penuh pengguna tanpa pindah halaman, dan bisa ditutup setelah selesai disimpan. Gunakan <code>backdrop:'static'</code> agar data tidak hilang karena klik di luar.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="icard h-100">
+            <span class="pill-orange mb-2">Dropdown</span>
+            <p style="font-size:.83rem;margin:0;"><strong>Tepat untuk pilih jurusan</strong> karena jumlah jurusan terbatas dan diketahui (misal 5-10 pilihan), sehingga lebih hemat tempat dibanding radio button atau select biasa yang panjang.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="icard h-100">
+            <span class="pill-purple mb-2">Scrollspy</span>
+            <p style="font-size:.83rem;margin:0;"><strong>Tepat untuk navigasi profil</strong> karena halaman profil biasanya memiliki banyak bagian (Biodata, Akademik, Riwayat, dll) — Scrollspy membantu pengguna tetap tahu posisi mereka.</p>
+          </div>
+        </div>
+      </div>
+      <div class="code-wrap mt-3">
+        <div class="code-hdr"><span class="code-lang">html</span><button class="copy-btn" onclick="copyCode('case-code',this)"><i class="bi bi-clipboard"></i> Copy</button></div>
+        <pre><code class="language-markup" id="case-code">&lt;!-- Navbar dengan Scrollspy --&gt;
+&lt;nav id="navbarProfil" class="nav flex-column"&gt;
+  &lt;a class="nav-link" href="#biodata"&gt;Biodata&lt;/a&gt;
+  &lt;a class="nav-link" href="#akademik"&gt;Akademik&lt;/a&gt;
+  &lt;a class="nav-link" href="#riwayat"&gt;Riwayat&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;div data-bs-spy="scroll" data-bs-target="#navbarProfil"&gt;
+  &lt;section id="biodata"&gt;
+    &lt;!-- Dropdown untuk pilih jurusan --&gt;
+    &lt;div class="dropdown"&gt;
+      &lt;button class="btn dropdown-toggle" data-bs-toggle="dropdown"&gt;Pilih Jurusan&lt;/button&gt;
+      &lt;ul class="dropdown-menu"&gt;
+        &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;Teknik Informatika&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;!-- Modal untuk edit data --&gt;
+    &lt;button data-bs-toggle="modal" data-bs-target="#editModal"&gt;Edit Profil&lt;/button&gt;
+  &lt;/section&gt;
+  &lt;section id="akademik"&gt;...&lt;/section&gt;
+  &lt;section id="riwayat"&gt;...&lt;/section&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LATIHAN -->
+<section class="sec" id="latihan">
+  <div class="eyebrow">✏️ Latihan Mahasiswa</div>
+  <h2 class="sec-title">5 Soal Latihan</h2>
+  <p class="sec-desc">Kerjakan soal berikut untuk menguji pemahaman konseptual Anda.</p>
+
+  <div class="lat-card">
+    <div class="d-flex align-items-start gap-3">
+      <div class="lat-num">01</div>
+      <div class="flex-grow-1">
+        <h6 class="fw-bold mb-2">Jelaskan fungsi Plugin JavaScript Bootstrap.</h6>
+        <button class="btn btn-outline-primary btn-sm" onclick="toggleAns('lat1',this)"><i class="bi bi-eye me-1"></i>Tampilkan Jawaban</button>
+        <div class="ans-block" id="lat1"><div class="tip success mt-2">Plugin JavaScript Bootstrap berfungsi menambahkan interaktivitas pada elemen HTML — seperti menampilkan popup, animasi transisi, navigasi otomatis, dan menu dinamis — tanpa perlu menulis JavaScript dari nol, cukup menggunakan atribut <code>data-bs-*</code> atau API JavaScript bawaan Bootstrap.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lat-card">
+    <div class="d-flex align-items-start gap-3">
+      <div class="lat-num">02</div>
+      <div class="flex-grow-1">
+        <h6 class="fw-bold mb-2">Apa perbedaan Modal dan Dropdown?</h6>
+        <button class="btn btn-outline-primary btn-sm" onclick="toggleAns('lat2',this)"><i class="bi bi-eye me-1"></i>Tampilkan Jawaban</button>
+        <div class="ans-block" id="lat2"><div class="tip success mt-2"><strong>Modal</strong> menampilkan jendela popup besar di tengah layar dengan backdrop gelap, biasanya untuk form atau detail data yang butuh fokus penuh. <strong>Dropdown</strong> menampilkan menu kecil di bawah/dekat tombol pemicu, biasanya untuk daftar pilihan singkat tanpa mengganggu konten utama.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lat-card">
+    <div class="d-flex align-items-start gap-3">
+      <div class="lat-num">03</div>
+      <div class="flex-grow-1">
+        <h6 class="fw-bold mb-2">Sebutkan Option pada Modal.</h6>
+        <button class="btn btn-outline-primary btn-sm" onclick="toggleAns('lat3',this)"><i class="bi bi-eye me-1"></i>Tampilkan Jawaban</button>
+        <div class="ans-block" id="lat3"><div class="tip success mt-2">Empat option utama Modal: <code>backdrop</code> (mengatur klik area belakang), <code>keyboard</code> (menutup dengan ESC), <code>focus</code> (fokus otomatis ke modal), dan <code>show</code> (menampilkan modal otomatis saat instance dibuat).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lat-card">
+    <div class="d-flex align-items-start gap-3">
+      <div class="lat-num">04</div>
+      <div class="flex-grow-1">
+        <h6 class="fw-bold mb-2">Jelaskan Method <code>refresh()</code> pada Scrollspy.</h6>
+        <button class="btn btn-outline-primary btn-sm" onclick="toggleAns('lat4',this)"><i class="bi bi-eye me-1"></i>Tampilkan Jawaban</button>
+        <div class="ans-block" id="lat4"><div class="tip success mt-2">Method <code>refresh()</code> memperbarui posisi/koordinat elemen yang dipantau oleh Scrollspy. Wajib dipanggil ketika konten halaman berubah secara dinamis setelah load awal — misalnya saat menambah atau menghapus section via JavaScript — agar deteksi posisi scroll tetap akurat.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lat-card">
+    <div class="d-flex align-items-start gap-3">
+      <div class="lat-num">05</div>
+      <div class="flex-grow-1">
+        <h6 class="fw-bold mb-2">Kapan Scrollspy lebih tepat digunakan?</h6>
+        <button class="btn btn-outline-primary btn-sm" onclick="toggleAns('lat5',this)"><i class="bi bi-eye me-1"></i>Tampilkan Jawaban</button>
+        <div class="ans-block" id="lat5"><div class="tip success mt-2">Scrollspy tepat digunakan pada halaman yang <strong>panjang dengan banyak section/bagian materi</strong> — seperti dokumentasi, landing page, atau e-learning seperti halaman ini — di mana pengguna perlu mengetahui posisi mereka relatif terhadap keseluruhan konten saat melakukan scroll.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KUIS INTERAKTIF -->
+<section class="sec" id="kuis" style="background:linear-gradient(135deg,var(--blue-lt) 0%,#F0FDF4 100%);">
+  <div class="eyebrow">📝 Kuis Interaktif</div>
+  <h2 class="sec-title">Uji Pemahaman Anda</h2>
+  <p class="sec-desc">10 soal pilihan ganda seputar Sorting... eh, Plugin JavaScript Bootstrap! Skor dihitung otomatis di akhir.</p>
+
+  <div id="quizStart" class="text-center py-4">
+    <i class="bi bi-patch-question" style="font-size:3rem;color:var(--blue);"></i>
+    <h5 class="fw-bold mt-3">Siap untuk Kuis?</h5>
+    <p style="font-size:.85rem;color:var(--slate);">10 soal pilihan ganda — jawab satu per satu, hasil akhir akan ditampilkan beserta skor.</p>
+    <button class="btn btn-primary px-4 fw-semibold" onclick="startQuiz()"><i class="bi bi-play-fill me-1"></i>Mulai Kuis</button>
+  </div>
+
+  <div id="quizPlay" style="display:none;">
+    <div class="progress mb-3" style="height:8px;">
+      <div class="progress-bar bg-primary" id="quizProgBar" style="width:0%"></div>
+    </div>
+    <div class="quiz-stage">
+      <div class="q-num" id="qNumLabel">Soal 1 dari 10</div>
+      <div class="q-text" id="qTextLabel"></div>
+      <div id="qOptsContainer"></div>
+      <div class="d-flex justify-content-between mt-3">
+        <span class="pill-blue" id="qScoreLive">Skor: 0</span>
+        <button class="btn btn-primary btn-sm" id="nextBtn" onclick="nextQuestion()" disabled>Next Question <i class="bi bi-arrow-right ms-1"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="quizResult" style="display:none;" class="mt-2">
+    <div class="icard text-center py-4">
+      <div class="score-ring mb-3" id="scoreRing"><div class="snum" id="scoreNum">0</div><div class="slbl">/ 10</div></div>
+      <h4 class="fw-bold" id="scoreMsg"></h4>
+      <p class="text-muted" id="scoreDetail" style="font-size:.88rem;"></p>
+      <button class="btn btn-outline-primary btn-sm mt-2" onclick="resetQuiz()"><i class="bi bi-arrow-counterclockwise me-1"></i>Coba Lagi</button>
+    </div>
+  </div>
+</section>
+
+<!-- KESIMPULAN -->
+<section class="sec" id="kesimpulan">
+  <div class="eyebrow">🎯 Kesimpulan</div>
+  <h2 class="sec-title">Rangkuman Materi</h2>
+  <p class="sec-desc">Poin-poin penting yang harus diingat dari keseluruhan materi Plugin JavaScript Bootstrap.</p>
+
+  <div class="row g-3 mt-3">
+    <div class="col-md-6">
+      <div class="icard d-flex gap-3 align-items-start">
+        <i class="bi bi-1-circle-fill fs-4 text-primary"></i>
+        <p style="font-size:.87rem;margin:0;">Bootstrap menyediakan <strong>Plugin JavaScript</strong> yang powerful untuk membuat website interaktif tanpa coding JS dari nol.</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="icard d-flex gap-3 align-items-start">
+        <i class="bi bi-2-circle-fill fs-4" style="color:#10B981;"></i>
+        <p style="font-size:.87rem;margin:0;"><strong>Modal</strong> digunakan untuk menampilkan popup — form, detail data, atau konfirmasi — tanpa pindah halaman.</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="icard d-flex gap-3 align-items-start">
+        <i class="bi bi-3-circle-fill fs-4" style="color:#F59E0B;"></i>
+        <p style="font-size:.87rem;margin:0;"><strong>Dropdown</strong> digunakan untuk menu pilihan yang menghemat ruang tampilan halaman.</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="icard d-flex gap-3 align-items-start">
+        <i class="bi bi-4-circle-fill fs-4" style="color:#8B5CF6;"></i>
+        <p style="font-size:.87rem;margin:0;"><strong>Scrollspy</strong> digunakan untuk navigasi otomatis berdasarkan posisi scroll pada halaman panjang.</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="icard d-flex gap-3 align-items-start">
+        <i class="bi bi-5-circle-fill fs-4 text-primary"></i>
+        <p style="font-size:.87rem;margin:0;"><strong>Transition</strong> digunakan untuk memberikan animasi halus pada perubahan keadaan elemen.</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="icard d-flex gap-3 align-items-start" style="border-left:4px solid var(--red);">
+        <i class="bi bi-exclamation-circle-fill fs-4 text-danger"></i>
+        <p style="font-size:.87rem;margin:0;">Penggunaan plugin <strong>harus sesuai kebutuhan</strong> agar UI/UX tetap optimal — jangan berlebihan!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div>🧩 E-Learning Plugin JavaScript Bootstrap 5</div>
+  <div class="mt-1" style="font-size:.73rem;opacity:.6;">Transition · Modal · Dropdown · Scrollspy — Untuk Mahasiswa Pemula</div>
+</footer>
+</main>
+</div>
+
+<a href="#hero" class="back-top" id="backTop"><i class="bi bi-arrow-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+
+<script>
+// ===== DARK MODE =====
+const darkBtn=document.getElementById('darkBtn'),darkIco=document.getElementById('darkIco');
+let dark=false;
+darkBtn.addEventListener('click',()=>{
+  dark=!dark;
+  document.documentElement.setAttribute('data-bs-theme',dark?'dark':'light');
+  darkIco.className=dark?'bi bi-sun-fill':'bi bi-moon-fill';
+});
+
+// ===== SCROLL: progress, back-to-top, sidebar active =====
+window.addEventListener('scroll',()=>{
+  const st=window.scrollY,dh=document.documentElement.scrollHeight-window.innerHeight;
+  const p=dh>0?Math.round(st/dh*100):0;
+  document.getElementById('progBar').style.width=p+'%';
+  document.getElementById('progPct').textContent=p+'%';
+  const btt=document.getElementById('backTop');
+  st>400?btt.classList.add('show'):btt.classList.remove('show');
+  document.querySelectorAll('main [id]').forEach(s=>{
+    if(window.scrollY>=s.offsetTop-80){
+      document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
+      const a=document.querySelector(`.sb-link[href="#${s.id}"]`);
+      if(a)a.classList.add('active');
+    }
+  });
+});
+
+// ===== COPY CODE =====
+function copyCode(id,btn){
+  const el=document.getElementById(id);
+  if(!el)return;
+  navigator.clipboard.writeText(el.innerText).then(()=>{
+    const orig=btn.innerHTML;
+    btn.innerHTML='<i class="bi bi-check-lg"></i> Tersalin!';
+    btn.classList.add('ok');
+    setTimeout(()=>{btn.innerHTML=orig;btn.classList.remove('ok');},2000);
+  });
+}
+
+// ===== TOGGLE ANSWER =====
+function toggleAns(id,btn){
+  const el=document.getElementById(id);
+  const vis=el.style.display==='block';
+  el.style.display=vis?'none':'block';
+  btn.innerHTML=vis?'<i class="bi bi-eye me-1"></i>Tampilkan Jawaban':'<i class="bi bi-eye-slash me-1"></i>Sembunyikan Jawaban';
+  if(!vis)Prism.highlightAllUnder(el);
+}
+
+// ===== MATERI 1: TRANSITION DEMO =====
+document.getElementById('btnShowAlert').addEventListener('click',function(){
+  const container=document.getElementById('alertContainer');
+  container.innerHTML='';
+  const alertDiv=document.createElement('div');
+  alertDiv.className='alert alert-success fade alert-dismissible';
+  alertDiv.innerHTML='<i class="bi bi-check-circle-fill me-2"></i>Data berhasil disimpan <button type="button" class="btn-close" data-bs-dismiss="alert"></button>';
+  container.appendChild(alertDiv);
+  // trigger transition
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{alertDiv.classList.add('show');});
+  });
+});
+
+// ===== MATERI 2: MODAL =====
+const methodModalEl=document.getElementById('methodModalEl');
+const methodModal=new bootstrap.Modal(methodModalEl);
+
+function logEvent(targetId,msg){
+  const log=document.getElementById(targetId);
+  const time=new Date().toLocaleTimeString('id-ID');
+  const line=document.createElement('div');
+  line.className='log-line';
+  line.innerHTML=`<span class="log-time">[${time}]</span>${msg}`;
+  if(log.children.length===1 && log.children[0].tagName!=='DIV'){log.innerHTML='';}
+  if(log.firstElementChild && log.firstElementChild.tagName!=='DIV'){log.innerHTML='';}
+  log.appendChild(line);
+  log.scrollTop=log.scrollHeight;
+}
+
+const eventModalEl=document.getElementById('eventModalEl');
+eventModalEl.addEventListener('show.bs.modal',()=>logEvent('event-modal-log','🟡 <strong>show.bs.modal</strong> — Modal Sedang Dibuka'));
+eventModalEl.addEventListener('shown.bs.modal',()=>logEvent('event-modal-log','🟢 <strong>shown.bs.modal</strong> — Modal Berhasil Dibuka'));
+eventModalEl.addEventListener('hide.bs.modal',()=>logEvent('event-modal-log','🟠 <strong>hide.bs.modal</strong> — Modal Sedang Ditutup'));
+eventModalEl.addEventListener('hidden.bs.modal',()=>logEvent('event-modal-log','🔴 <strong>hidden.bs.modal</strong> — Modal Berhasil Ditutup'));
+
+// ===== MATERI 3: DROPDOWN =====
+function selectMatkul(e,nama){
+  e.preventDefault();
+  document.getElementById('matkulSelected').innerHTML=`✅ Mata kuliah dipilih: <strong>${nama}</strong>`;
+}
+
+// ===== MATERI 4: SCROLLSPY =====
+const spyArea=document.getElementById('scrollspyDemoArea');
+new bootstrap.ScrollSpy(spyArea,{target:'#navbarMateriDemo'});
+spyArea.addEventListener('activate.bs.scrollspy',function(e){
+  const activeLink=e.relatedTarget;
+  const sectionName=activeLink?activeLink.textContent:'-';
+  document.getElementById('spy-status').innerHTML=`Section aktif: <strong>${sectionName}</strong>`;
+  logEvent('spy-event-log',`🧭 <strong>activate.bs.scrollspy</strong> — Section "${sectionName}" Aktif`);
+});
+
+// ===== QUIZ =====
+const questions=[
+  {q:"Apa fungsi utama Plugin JavaScript Bootstrap?",opts:["Mengatur warna dan layout halaman","Menambah interaktivitas pada elemen HTML","Mengompres ukuran file CSS","Membuat database"],ans:1},
+  {q:"Manakah plugin yang digunakan untuk membuat efek fade dan collapse?",opts:["Modal","Dropdown","Transition","Scrollspy"],ans:2},
+  {q:"Apa perbedaan utama antara Modal dan Dropdown?",opts:["Modal untuk navigasi, Dropdown untuk popup","Modal adalah popup besar, Dropdown adalah menu kecil","Modal hanya CSS, Dropdown hanya JS","Tidak ada perbedaan"],ans:1},
+  {q:"Option Modal apa yang mencegah modal tertutup saat area luar diklik?",opts:["keyboard: false","focus: false","backdrop: 'static'","show: false"],ans:2},
+  {q:"Method apa yang digunakan untuk menutup modal secara manual via JavaScript?",opts:["show()","hide()","open()","close()"],ans:1},
+  {q:"Event apa yang dipicu SETELAH modal sepenuhnya tampil (animasi selesai)?",opts:["show.bs.modal","shown.bs.modal","hide.bs.modal","hidden.bs.modal"],ans:1},
+  {q:"Atribut apa yang digunakan untuk mengaktifkan tombol dropdown di Bootstrap?",opts:["data-bs-target","data-bs-toggle='dropdown'","data-bs-dismiss","data-bs-spy"],ans:1},
+  {q:"Scrollspy paling tepat digunakan pada situasi:",opts:["Halaman pendek dengan 1 section","Halaman panjang dengan banyak section materi","Form login sederhana","Tombol konfirmasi hapus"],ans:1},
+  {q:"Method refresh() pada Scrollspy berguna untuk:",opts:["Menghapus semua section","Memperbarui posisi elemen yang dipantau","Menutup navbar","Mengubah warna menu aktif"],ans:1},
+  {q:"Manakah yang merupakan KESALAHAN UMUM dalam implementasi plugin Bootstrap?",opts:["Menggunakan Modal untuk form penting","Menggunakan Dropdown berlebihan/bersarang","Menggunakan Transition untuk feedback visual","Menggunakan Scrollspy pada halaman panjang"],ans:1},
+];
+let currentQ=0,quizScore=0,answered=false;
+
+function startQuiz(){
+  currentQ=0;quizScore=0;answered=false;
+  document.getElementById('quizStart').style.display='none';
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizPlay').style.display='block';
+  showQuestion();
+}
+
+function showQuestion(){
+  answered=false;
+  const q=questions[currentQ];
+  document.getElementById('qNumLabel').textContent=`Soal ${currentQ+1} dari ${questions.length}`;
+  document.getElementById('qTextLabel').textContent=q.q;
+  document.getElementById('qScoreLive').textContent=`Skor: ${quizScore}`;
+  document.getElementById('quizProgBar').style.width=(currentQ/questions.length*100)+'%';
+  const cont=document.getElementById('qOptsContainer');
+  cont.innerHTML=q.opts.map((o,i)=>`<div class="quiz-opt" onclick="answerQuestion(${i},this)">${String.fromCharCode(65+i)}. ${o}</div>`).join('');
+  document.getElementById('nextBtn').disabled=true;
+  document.getElementById('nextBtn').innerHTML=currentQ===questions.length-1?'Lihat Hasil <i class="bi bi-flag ms-1"></i>':'Next Question <i class="bi bi-arrow-right ms-1"></i>';
+}
+
+function answerQuestion(idx,el){
+  if(answered)return;
+  answered=true;
+  const q=questions[currentQ];
+  const opts=document.querySelectorAll('#qOptsContainer .quiz-opt');
+  opts.forEach((o,i)=>{
+    o.style.pointerEvents='none';
+    if(i===q.ans)o.classList.add('correct');
+    else if(i===idx)o.classList.add('wrong');
+  });
+  if(idx===q.ans)quizScore++;
+  document.getElementById('qScoreLive').textContent=`Skor: ${quizScore}`;
+  document.getElementById('nextBtn').disabled=false;
+}
+
+function nextQuestion(){
+  currentQ++;
+  if(currentQ>=questions.length){
+    finishQuiz();
+  } else {
+    showQuestion();
+  }
+}
+
+function finishQuiz(){
+  document.getElementById('quizProgBar').style.width='100%';
+  document.getElementById('quizPlay').style.display='none';
+  document.getElementById('quizResult').style.display='block';
+  document.getElementById('scoreNum').textContent=quizScore;
+  const ring=document.getElementById('scoreRing');
+  ring.style.background=quizScore>=8?'#059669':quizScore>=6?'#D97706':'#DC2626';
+  const msgs=['Teruslah belajar! 💪','Cukup baik, terus berlatih! 📚','Bagus! Kamu memahami materinya! 👍','Luar biasa! Hampir sempurna! 🔥','Sempurna! Kamu ahli Plugin Bootstrap! 🏆'];
+  document.getElementById('scoreMsg').textContent=msgs[Math.min(4,Math.floor(quizScore/2))];
+  document.getElementById('scoreDetail').textContent=`Kamu menjawab ${quizScore} dari ${questions.length} soal dengan benar (${Math.round(quizScore/questions.length*100)}%)`;
+}
+
+function resetQuiz(){
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizStart').style.display='block';
+}
+</script>
+</body>
+</html>
